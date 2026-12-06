@@ -1,43 +1,77 @@
-## Windows XP Bliss Preview
+# Windows XP Bliss — GRUB2 Bootloader Theme
 
-![Windows XP Bliss](preview.jpg)
+> A nostalgic Windows XP Bliss hills GRUB bootloader theme for Linux dual-boot setups, featuring 87 OS icons, multi-resolution presets, and full GRUB/GRUB2 support.
+
+[![GRUB / GRUB2](https://img.shields.io/badge/GRUB-GRUB%20%26%20GRUB2-111827?style=flat-square&logo=linux&logoColor=white)](#supported-distributions)
+[![Resolutions](https://img.shields.io/badge/Resolutions-1080p%20%7C%202K%20%7C%204K%20%7C%20Auto-2563EB?style=flat-square)](#installation)
+[![OS Icons](https://img.shields.io/badge/OS%20Icons-87%20Included-10B981?style=flat-square)](#highlights)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](./LICENSE)
 
 ---
 
-## 📥 Installation Instructions
-**Step 1: Clone the theme repo**
+## Preview
+
+![Windows XP Bliss GRUB Theme Preview](preview.jpg)
+
+---
+
+## Highlights
+
+- **Multi-Resolution Presets:** Supports `1080p`, `2K`, `4K`, and `auto` (`GRUB_GFXMODE` with safe `,auto` UEFI fallback).
+- **GRUB & GRUB2 Auto-Detection:** Detects `/boot/grub` and `/boot/grub2`, handles Fedora/RHEL `GRUB_TERMINAL_OUTPUT="console"`, and regenerates your bootloader config automatically.
+- **Automatic Config Backup & Rollback:** Saves a timestamped `/etc/default/grub.bak.<timestamp>` backup before any change, with built-in `--restore` and `--uninstall`.
+- **87 OS & Action Icons:** Includes icons for Ubuntu, Debian, Arch, Fedora, openSUSE, Manjaro, Kali, Mint, Pop!_OS, Zorin, Windows, UEFI/firmware, restart, and shutdown.
+- **Clean Runtime Install:** Copies only required runtime files (`theme.txt`, `assets/`, `icons/`, fonts, and selection sprites) to `/boot`.
+
+---
+
+## Installation
+
 ```bash
 git clone https://github.com/hashirsajid58200p/windows-xp-bliss-grub-theme.git
-```
-
-**Step 2: Go inside the theme folder**
-```bash
 cd windows-xp-bliss-grub-theme
-```
-
-**Step 3: Make the installer script executable**
-```bash
-chmod +x install.sh
-```
-
-**Step 4: Run the installer script**
-```bash
 sudo ./install.sh
 ```
-Select display resolution:  
-1) Full HD (1920x1080)  
-2) 2K (2560x1440)  
-3) 4K (3840x2160)  
-Enter choice [1-3]:
 
-**Step 5: Update GRUB so it applies the theme**
+Select your display resolution (`1080p`, `2K`, `4K`, or `Auto`) when prompted. The installer automatically backs up `/etc/default/grub`, installs the theme, and updates your GRUB configuration.
+
+### CLI Options
+
+| Command | Description |
+| --- | --- |
+| `sudo ./install.sh -r 1080p` | Install non-interactively (`1080p`, `2k`, `4k`, or `auto`) |
+| `sudo ./install.sh --uninstall` | Remove the theme directory and clean the active `GRUB_THEME` entry |
+| `sudo ./install.sh --restore` | Restore `/etc/default/grub` from the latest backup (or pass a specific backup file) |
+| `./install.sh --help` | Show usage and available flags |
+
+---
+
+## Supported Distributions
+
+| Distribution Family | GRUB Path | Config Generator |
+| --- | --- | --- |
+| Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin OS, Kali | `/boot/grub` | `update-grub` |
+| Arch Linux, Manjaro, EndeavourOS, Garuda, Void, Gentoo | `/boot/grub` | `grub-mkconfig` |
+| Fedora, RHEL, CentOS, Rocky Linux, AlmaLinux | `/boot/grub2` | `grub2-mkconfig` |
+| openSUSE Leap / Tumbleweed | `/boot/grub2` | `grub2-mkconfig` |
+
+---
+
+## Watermark-Free Background (Optional)
+
+A clean version of the background without the corner watermark is included in this repository. To use it, replace `assets/background.jpg` before running the installer:
+
 ```bash
-sudo update-grub
+cp "No watermark version – rename and place in assets folder.jpg" assets/background.jpg
+sudo ./install.sh
 ```
 
 ---
 
-## 💖 Support & Follow
-If you like **Windows XP Bliss**, consider giving this repo a ⭐ on GitHub.  
-You can also follow me for more GRUB themes and Linux customizations:  
-[GitHub Profile](https://github.com/hashirsajid58200p)
+## More GRUB Themes
+
+This theme is part of the **[GRUB Themes Collection](https://github.com/hashirsajid58200p/grub-themes)** — 11 custom Linux bootloader themes with a unified installer.
+
+## License
+
+Released under the [MIT License](./LICENSE).
