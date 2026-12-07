@@ -2,6 +2,7 @@
 
 > A nostalgic Windows XP Bliss hills GRUB bootloader theme for Linux dual-boot setups, featuring 87 OS icons, multi-resolution presets, and full GRUB/GRUB2 support.
 
+[![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhashirsajid58200p%2Fgrub-themes%2Fstats%2Fbadges%2Fwindows-xp-bliss-grub-theme.json&style=flat-square)](https://www.gnome-look.org/p/2321018/)
 [![GRUB / GRUB2](https://img.shields.io/badge/GRUB-GRUB%20%26%20GRUB2-111827?style=flat-square&logo=linux&logoColor=white)](#supported-distributions)
 [![Resolutions](https://img.shields.io/badge/Resolutions-1080p%20%7C%202K%20%7C%204K%20%7C%20Auto-2563EB?style=flat-square)](#installation)
 [![OS Icons](https://img.shields.io/badge/OS%20Icons-87%20Included-10B981?style=flat-square)](#highlights)
